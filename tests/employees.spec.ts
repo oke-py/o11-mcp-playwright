@@ -20,12 +20,13 @@ test('ログインすると従業員一覧を表示する', async ({ page }) => 
 });
 
 test('登録済み従業員の氏名とメールアドレスを同じ行に表示する', async ({ page }) => {
-  const name = { name: '山田 花子', exact: true };
-  const email = { name: 'hanako.yamada@example.com', exact: true };
-  const row = page.getByRole('row')
-    .filter({ has: page.getByRole('gridcell', name) })
-    .filter({ has: page.getByRole('gridcell', email) });
+  const nameCell = page.getByRole('gridcell', { name: '山田 花子', exact: true })
+    .filter({ visible: true });
+  const emailCell = page.getByRole('gridcell', { name: 'hanako.yamada@example.com', exact: true })
+    .filter({ visible: true });
+  const employeeRow = page.getByRole('row')
+    .filter({ has: nameCell })
+    .filter({ has: emailCell });
 
-  await expect(row.getByRole('gridcell', name)).toBeVisible();
-  await expect(row.getByRole('gridcell', email)).toBeVisible();
+  await expect(employeeRow).toBeVisible();
 });
