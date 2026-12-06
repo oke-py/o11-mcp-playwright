@@ -7,6 +7,10 @@
   },
   "scripts": {
     "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:headless": "playwright test",
+    "test:report": "playwright test --reporter=list,html",
+    "report:show": "playwright show-report",
     "test:smoke": "playwright test tests/setup.spec.ts"
   },
   "devDependencies": {

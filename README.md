@@ -12,7 +12,14 @@ PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium
 npm run test:smoke
 ```
 
-Chromium は `node_modules` にインストールする。スモークテストはローカルで Chromium の起動と描画を検証する。`npm test` はスモークテストと今後追加する E2E テストをまとめて実行する。
+Chromium は `node_modules` にインストールする。スモークテストはローカルで Chromium の起動と描画を検証する。
+
+| コマンド | 動作 |
+| --- | --- |
+| `npm run test:headed` | Chromium のウィンドウを表示して全テストを実行する。 |
+| `npm run test:headless` または `npm test` | ヘッドレスで全テストを実行する。 |
+| `npm run test:report` | 全テストを実行し、Playwright 標準の HTML レポートを `playwright-report/` に生成する。 |
+| `npm run report:show` | 生成済みの HTML レポートをブラウザで開く。 |
 
 テスト終了時のスクリーンショットは、成功・失敗ともに `test-results/` に保存する。
 
